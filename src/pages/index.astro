@@ -4,30 +4,43 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-	<main>
-	<h1>Herensperger</h1>
-	</main>
+    <main>
+        <div class="container">
+            <h1 class="hero-quote">In times when we can generate any passable design and code within minutes, we need to decide better what’s worth designing and building.</h1>
+            <p>Ich interessiere mich für <a>Produkt Management</a>, <a>UX Design</a>, <a>Frontend Engineering</a> und <a>Agentic Coding</a>. Ich arbeite bei eoss und baue moderne Web Apps für Verbände und Organisationen - Simon Herensperger</p>
+        </div>
+    </main>
 </Layout>
 
 
 <style>
-	main {
-		height: 100vh;
-		width: 100vw;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+
+main {
+   	height: 100vh;
+	display: flex;
+	flex-flow: column;
+	align-items: center;
+	justify-content: center;
+}
+	.container {
+        max-width: 48rem;
 	}
 
-	main > h1 {
-		font-size: 7rem;
+
+	.container > p > a {
+	text-decoration: underline;
 	}
+
+	.hero-quote {
+	font-size: 2rem;
+
+
 </style>
 
 <script>
 	const element = document.querySelector('main > h1')
-	
+
 	element ? element.addEventListener('click', () => {
 		alert('Hello World!');
 	}) : null;
-</script>
+</script>ßß

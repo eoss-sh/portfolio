@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+const posts = await getCollection('blog');
+---
+<Layout>
+    <h1>Blog</h1>
+    <ul class="blog-posts">
+    {posts.map(post => (
+        <li class="blog-posts__single" >
+            <a href={`/blog/${post.id}`}>{post.data.titel}</a>
+            <div class="blog-posts__single-meta">
+                <p>Datum:</p>
+                <p>{post.data.pubDate}</p>
+            </div>
+            <div class="blog-posts__single-meta">
+                <p>Thema:</p>
+                <p>{post.data.subject}</p>
+            </div>
+        </li>
+
+    ))}
+    </ul>
+</Layout>
+
+<style>
+    .blog-posts {
+        display: flex;
+        flex-flow: column;
+        gap:1rem
+    }
+
+    .blog-posts__single {
+        list-style: none;
+        display: flex;
+        gap: 4rem;
+    }
+
+    .blog-posts__single:hover  > a {
+        text-decoration: underline;
+    }
+
+
+    .blog-posts__single > a {
+        color: black;
+        text-decoration: none;
+    }
+
+    .blog-posts__single-meta {
+        padding: 0;
+        display: flex;
+        flex-flow: row;
+        gap: 0.5rem;
+    }
+
+</style>

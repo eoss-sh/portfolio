@@ -6,7 +6,7 @@ import Nav from '../components/Nav.astro';
 
 
 <!doctype html>
-<html lang="en">
+<html lang="de">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -14,11 +14,11 @@ import Nav from '../components/Nav.astro';
 		<link rel="icon" href="/favicon.ico" />
 		<Font cssVariable="--font-fira-code" preload />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Simon Herensperger - Portfolio</title>
 	</head>
 	<body>
 		<Nav />
-		<main>
+		<main class="container">
 		<slot />
 		</main>
 
@@ -39,6 +39,13 @@ import Nav from '../components/Nav.astro';
 		font-family: var(--font-fira-code);
 		height: 100vh;
 	}
+
+    p, ul, li {
+            margin: 0;
+            padding: 0;
+        }
+
+
 
 	.container {
 		padding: 1rem 4rem;
